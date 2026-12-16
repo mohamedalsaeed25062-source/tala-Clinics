@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Food Lover Restaurant in Mansoura, Egypt — fresh Mediterranean dishes, wood-fired pizzas, signature pastas, and artisan desserts.">
+  <title>Food Lover | Mediterranean Kitchen &amp; Fine Dining</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="home">
+    <nav id="navbar" aria-label="Main navigation">
+      <a href="#home" class="logo-link">
+        <img src="/logo.png" alt="Food Lover Restaurant Logo">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <span class="hero-badge">Mansoura's Culinary Landmark Since 2001</span>
+      <h1>Welcome To <span class="primary-text">jumierh</span> Restaurant</h1>
+      <p>Where fresh Mediterranean flavors, wood-fired classics, and warm Egyptian hospitality come together.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book a Table</a>
+        <a href="#menu" class="btn btn-outline">Explore Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>The Food Lover Story</h2>
+          <p>Crafting unforgettable dishes in Mansoura for over 25 years</p>
+        </div>
+        <div class="about-content">
+          <div class="about-text">
+            <p>
+              Since opening our doors beside Mansoura Stadium, Food Lover has been dedicated to serving
+              freshly prepared meals crafted from locally sourced produce, prime cuts, and fragrant
+              Mediterranean herbs. Every plate leaves our open kitchen with balance, care, and bold flavor.
+            </p>
+            <p>
+              Whether you are joining us for a relaxed family breakfast, a vibrant business lunch, or a
+              candlelit dinner with friends, our chefs bring together stone-baked pizzas, handcrafted
+              pastas, and indulgent desserts in a welcoming atmosphere.
+            </p>
+            <a href="#menu" class="btn btn-secondary">Discover Our Menu</a>
+          </div>
+          <div class="about-media">
+            <img src="/about_img (١).png" alt="Collage of signature Food Lover dishes and warm dining interior" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offers" class="section">
+      <div class="container">
+        <div class="section-title section-title--light">
+          <h2>Chef's Special Offers</h2>
+          <p>Signature pasta creations prepared fresh daily — limited-time dining specials</p>
+        </div>
+
+        <div class="offers-slider" id="offersSlider">
+          <button class="slider-btn slider-prev" id="offerPrev" type="button" aria-label="Previous offer">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <div class="offers-items-wrapper">
+            <div class="offers-items" id="offersTrack">
+              <article class="offer-item">
+                <img src="offer1.png" alt="Spicy Chicken Penne Arrabbiata plate" loading="lazy">
+                <div class="offer-details">
+                  <span class="offer-tag">Chef's Pick</span>
+                  <h3>Spicy Chicken Penne Arrabbiata</h3>
+                  <p>
+                    Al dente penne tossed in slow-simmered roasted tomato chili sauce with tender grilled
+                    chicken strips, cherry tomatoes, and fresh parsley.
+                  </p>
+                  <p class="offer-price">
+                    <del>$24.00</del>
+                    <span class="primary-text">$16.00</span>
+                  </p>
+                </div>
+              </article>
+
+              <article class="offer-item">
+                <img src="offer2.png" alt="Broccoli and Feta Pasta Salad bowl" loading="lazy">
+                <div class="offer-details">
+                  <span class="offer-tag">Vegetarian Special</span>
+                  <h3>Broccoli &amp; Feta Pasta Salad</h3>
+                  <p>
+                    Chilled spiral fusilli tossed with steamed broccoli florets, creamy feta cubes,
+                    Kalamata olives, cherry tomatoes, and whole-grain mustard vinaigrette.
+                  </p>
+                  <p class="offer-price">
+                    <del>$20.00</del>
+                    <span class="primary-text">$14.00</span>
+                  </p>
+                </div>
+              </article>
+
+              <article class="offer-item">
+                <img src="offer3.png" alt="Classic Pomodoro and Feta Spaghetti plate" loading="lazy">
+                <div class="offer-details">
+                  <span class="offer-tag">House Classic</span>
+                  <h3>Pomodoro &amp; Feta Spaghetti</h3>
+                  <p>
+                    Hand-rolled spaghetti glazed in rich San Marzano tomato sauce, topped with seasoned
+                    white cheese cubes and fragrant sweet basil leaves.
+                  </p>
+                  <p class="offer-price">
+                    <del>$22.00</del>
+                    <span class="primary-text">$15.00</span>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <button class="slider-btn slider-next" id="offerNext" type="button" aria-label="Next offer">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="slider-dots" id="offerDots" role="tablist" aria-label="Offer slides"></div>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Special Menu</h2>
+          <p>Order any two entrées and enjoy a complimentary fresh drink or starter</p>
+        </div>
+
+        <div class="menu-filters" role="group" aria-label="Filter menu by category">
+          <button class="filter-btn active" type="button" data-category="all">All Dishes</button>
+          <button class="filter-btn" type="button" data-category="mains">Mains &amp; Pizza</button>
+          <button class="filter-btn" type="button" data-category="salads">Salads &amp; Bowls</button>
+          <button class="filter-btn" type="button" data-category="breakfast">Breakfast &amp; Sweets</button>
+          <button class="filter-btn" type="button" data-category="drinks">Fresh Drinks</button>
+        </div>
+
+        <div class="menu-items" id="menuGrid"></div>
+
+        <div class="menu-cta">
+          <a href="#contact" class="btn btn-third">Reserve Your Table</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="daytime">
+      <div class="container">
+        <div class="daytime-items">
+          <div class="daytime-item">
+            <img src="/breckfastIcon.png" alt="Breakfast icon" loading="lazy">
+            <h3>Breakfast</h3>
+            <p>8:00 AM – 11:30 AM</p>
+          </div>
+          <div class="daytime-item">
+            <img src="lunchIcon.png" alt="Lunch icon" loading="lazy">
+            <h3>Lunch</h3>
+            <p>12:00 PM – 5:00 PM</p>
+          </div>
+          <div class="daytime-item">
+            <img src="dinnerIcon.png" alt="Dinner icon" loading="lazy">
+            <h3>Dinner</h3>
+            <p>5:30 PM – 11:30 PM</p>
+          </div>
+          <div class="daytime-item">
+            <img src="dessertIcon.png" alt="Dessert icon" loading="lazy">
+            <h3>Dessert &amp; Coffee</h3>
+            <p>All Day (8:00 AM – 12:00 AM)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-title section-title--light">
+          <h2>Our Food Gallery</h2>
+          <p>Signature plates straight from our kitchen to your table</p>
+        </div>
+        <div class="img-gallery">
+          <button class="gallery-card" type="button" aria-label="View Mixed Charcoal Grill Platter">
+            <img src="gallery1.jpeg" alt="Mixed charcoal grill platter with chicken skewers, lamb chops, roasted vegetables, and dips" loading="lazy">
+          </button>
+          <button class="gallery-card" type="button" aria-label="View Avocado and Chickpea Buddha Bowl">
+            <img src="gallery2.jpeg" alt="Vibrant avocado, chickpea, sweet potato, and cherry tomato salad bowl" loading="lazy">
+          </button>
+          <button class="gallery-card" type="button" aria-label="View Mediterranean Walnut and Feta Salad">
+            <img src="gallery3.jpeg" alt="Mediterranean walnut, black olive, and feta salad served with fresh orange juice" loading="lazy">
+          </button>
+          <button class="gallery-card" type="button" aria-label="View Soft-Boiled Egg and Avocado Brunch Toast">
+            <img src="gallery4.jpeg" alt="Soft-boiled egg and sliced avocado over toasted artisan bread and baby spinach" loading="lazy">
+          </button>
+          <button class="gallery-card" type="button" aria-label="View Spiced Tofu and Quail Egg Poke Bowl">
+            <img src="gallery5.jpeg" alt="Asian-spiced crispy tofu bowl with edamame, sweet corn, red cabbage, and quail eggs" loading="lazy">
+          </button>
+          <button class="gallery-card" type="button" aria-label="View Herb-Seared Beef Meatballs">
+            <img src="gallery6.jpeg" alt="Herb-seared beef meatballs served over fresh wild rocket leaves" loading="lazy">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="imageViewer" class="viewer" role="dialog" aria-modal="true" aria-label="Gallery image preview" hidden>
+      <button class="viewer-close" id="viewerClose" type="button" aria-label="Close image viewer">&times;</button>
+      <button class="viewer-btn viewer-prev" id="viewerPrev" type="button" aria-label="Previous image">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <figure class="viewer-figure">
+        <img id="bigImage" src="" alt="">
+        <figcaption id="viewerCaption"></figcaption>
+      </figure>
+      <button class="viewer-btn viewer-next" id="viewerNext" type="button" aria-label="Next image">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <section id="contact" class="section contact">
+      <div class="container contact-container">
+        <div class="contact-info">
+          <div class="info-block">
+            <h2>ADDRESS</h2>
+            <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> El Gomhouria St., Beside Stadium, Mansoura, Egypt</p>
+            <p><i class="fa-solid fa-phone" aria-hidden="true"></i> +20 50 234 5678</p>
+            <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> support@foodlover.com</p>
+          </div>
+
+          <div class="info-block">
+            <h2>WORKING HOURS</h2>
+            <p><i class="fa-regular fa-clock" aria-hidden="true"></i> Sunday – Thursday: 8:00 AM – 11:30 PM</p>
+            <p><i class="fa-regular fa-clock" aria-hidden="true"></i> Friday – Saturday: 9:00 AM – 1:00 AM</p>
+          </div>
+
+          <div class="info-block">
+            <h2>FOLLOW US</h2>
+            <div class="social">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Food Lover on Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Food Lover on Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Food Lover on X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-chef-card">
+            <img src="contact.jpeg" alt="Head chef plating fresh artisan dishes in the Food Lover kitchen" loading="lazy">
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h2>Reserve a Table or Send a Message</h2>
+          <p class="form-subtitle">Planning a dinner, family gathering, or special celebration? Send us your details below.</p>
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <input type="text" id="fullName" name="fullName" class="validate" placeholder="Full Name" autocomplete="name" required>
+              <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+              <input type="email" id="email" name="email" class="validate" placeholder="Email Address" autocomplete="email" required>
+              <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+              <input type="text" id="subject" name="subject" class="validate" placeholder="Subject (e.g., Table for 4 on Friday)" required>
+              <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+              <textarea id="message" name="message" class="validate" placeholder="Message or dietary preferences..." required></textarea>
+              <small class="error"></small>
+            </div>
+
+            <button type="submit" class="btn btn-third">Send Message</button>
+            <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <p>
+      Copyright &copy; 2026 Food Lover Restaurant. All rights reserved | Designed by
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Mohamed Alsaeed</a>
+    </p>
+  </footer>
+
+  <script src="/input.js"></script>
+</body>
+</html>

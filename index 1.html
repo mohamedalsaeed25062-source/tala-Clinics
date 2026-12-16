@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tala Clinics - Damanhour</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --bg: #f2fafa;
+      --card: #fff;
+      --text: #222;
+      --muted: #555;
+      --hero: #c8eeee;
+      --input-border: #ccc
+    }
+
+    body.dark {
+      --bg: #0f1e2e;
+      --card: #1a2f44;
+      --text: #fff;
+      --muted: #cbd5e1;
+      --hero: #1a2f44;
+      --input-border: #2a445e
+    }
+
+    body {
+      font-family: Arial;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    .top-controls {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--input-border)
+    }
+
+    .btn {
+      background: #008D8B !important;
+      color: #fff !important;
+      border: none !important;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+      text-decoration: none;
+      display: inline-block
+    }
+
+    .btn-outline {
+      background: var(--card) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--input-border) !important
+    }
+
+    .btn-green {
+      background: #25D366 !important
+    }
+
+    .btn-red {
+      background: #e11d48 !important
+    }
+
+    .btn-orange {
+      background: #f59e0b !important
+    }
+
+    .top {
+      background: #0d9488;
+      color: #fff;
+      padding: 7px 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      flex-wrap: wrap
+    }
+
+    .header {
+      background: var(--card);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #0d9488
+    }
+
+    .logo small {
+      font-size: 12px;
+      display: block
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .nav span {
+      cursor: pointer;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 8px
+    }
+
+    .nav span.active,
+    .nav span:hover {
+      color: #008D8B !important;
+      background: #e0f2f1;
+      border-bottom: 2px solid #008D8B
+    }
+
+    .hero {
+      background: var(--hero);
+      padding: 22px 16px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .hero-left {
+      flex: 1.2;
+      min-width: 280px
+    }
+
+    .hero-right {
+      flex: 1;
+      min-width: 280px
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 14px
+    }
+
+    .search {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 10px
+    }
+
+    .search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px;
+      background: transparent;
+      color: var(--text)
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap
+    }
+
+    .tags span {
+      background: var(--card);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer
+    }
+
+    .spec-wrap {
+      padding: 18px 16px
+    }
+
+    .spec-wrap h2 {
+      text-align: center;
+      margin-bottom: 14px
+    }
+
+    .specs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .spec-card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 14px;
+      flex: 1;
+      min-width: 200px;
+      cursor: pointer
+    }
+
+    .spec-card h3 {
+      color: #0d9488
+    }
+
+    .bottom {
+      padding: 0 16px 16px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .map-box,
+    .doc-box {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 14px;
+      flex: 1;
+      min-width: 280px
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 200px;
+      border: 0;
+      border-radius: 10px;
+      margin-top: 10px
+    }
+
+    .doc-box {
+      text-align: center;
+      cursor: pointer
+    }
+
+    .doc-box img {
+      width: 130px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 10px 0
+    }
+
+    .section {
+      display: none
+    }
+
+    .active {
+      display: block
+    }
+
+    .doc-hero {
+      background: #0d9488;
+      color: #fff;
+      padding: 18px 16px;
+      border-radius: 0 0 18px 18px
+    }
+
+    .doc-grid {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .doc-item {
+      background: var(--card);
+      padding: 12px;
+      border-radius: 14px;
+      text-align: center;
+      cursor: pointer
+    }
+
+    .doc-item img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px
+    }
+
+    .doc-item b {
+      display: block;
+      margin-top: 8px
+    }
+
+    .profile {
+      max-width: 500px;
+      margin: 16px auto;
+      background: var(--card);
+      padding: 18px;
+      border-radius: 16px;
+      text-align: center
+    }
+
+    .profile img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%
+    }
+
+    .profile .row {
+      background: var(--bg);
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 10px;
+      text-align: right
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 12px;
+      width: 90%;
+      margin: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--input-border);
+      font-family: Arial;
+      background: var(--card);
+      color: var(--text)
+    }
+
+    .offer-item {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center
+    }
+
+    .offer-desc {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .add-box {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 14px;
+      margin: 16px;
+      text-align: center
+    }
+
+    .add-box input {
+      width: 100%;
+      max-width: 400px
+    }
+
+    .offers-section {
+      background: var(--card);
+      padding: 20px 16px
+    }
+
+    #footer {
+      background: #0e3a3a;
+      color: #fff;
+      text-align: center;
+      padding: 16px 10px;
+      font-size: 13px
+    }
+
+    #footer a {
+      color: #FFD700;
+      text-decoration: none;
+      font-weight: bold
+    }
+
+    .search-result {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--card);
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: right
+    }
+
+    .search-result img {
+      width: 55px;
+      height: 55px;
+      object-fit: cover;
+      border-radius: 50%
+    }
+
+    .follow-card {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 14px;
+      margin: 10px;
+      text-align: right;
+      border-right: 4px solid #0d9488
+    }
+
+    .follow-card.today {
+      border-right-color: #f59e0b;
+      background: #fffbeb
+    }
+
+    .follow-card.late {
+      border-right-color: #e11d48;
+      background: #fff1f2
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #fff
+    }
+
+    .cat-btn {
+      padding: 10px 16px;
+      border-radius: 20px;
+      border: 1px solid #008D8B;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px
+    }
+
+    .cat-btn.active {
+      background: #008D8B;
+      color: #fff
+    }
+
+    .cat-section {
+      margin: 16px
+    }
+
+    .cat-section h2 {
+      color: #0d9488;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #0d9488;
+      padding-bottom: 6px
+    }
+
+    .cat-title {
+      background: #0d9488;
+      color: #fff;
+      padding: 16px;
+      border-radius: 14px;
+      margin: 16px;
+      text-align: center
+    }
+
+    .wa-box {
+      background: #f0fdf4;
+      border: 2px dashed #25D366;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+      text-align: center
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-controls"><button class="btn" onclick="toggleLang()" id="langBtn">English</button><button class="btn"
+      onclick="toggleDark()" id="darkBtn" data-ar="Dark Mode 🌙" data-en="Light Mode ☀️">Dark Mode 🌙</button></div>
+  <div class="top"><span>📞 01555181614</span><span
+      data-ar="دمنهور - شارع عبد السلام الشاذلي - أبراج ساج بلازا - الدور الأول - فوق بنك ADCB"
+      data-en="Damanhour - Abdel Salam El Shazly St - Sag Plaza Towers - 1st Floor - Above ADCB Bank">دمنهور - شارع عبد
+      السلام الشاذلي - أبراج ساج بلازا - الدور الأول - فوق بنك ADCB</span></div>
+  <div class="header">
+    <div class="logo"><span data-ar="عيادات تالا التخصصية" data-en="Tala Specialized Clinics">عيادات تالا
+        التخصصية</span><small data-ar="دمنهور" data-en="Damanhour">دمنهور</small></div>
+    <div class="nav">
+      <span class="active" onclick="show('home',this)" data-ar="الرئيسية" data-en="Home">الرئيسية</span>
+      <span onclick="show('doctors',this)" data-ar="الأطباء" data-en="Doctors">الأطباء</span>
+      <span onclick="show('followups',this)" data-ar="المتابعات" data-en="Follow-ups">المتابعات</span>
+      <span onclick="show('lab',this)" data-ar="المعمل" data-en="Lab">المعمل</span>
+      <span onclick="show('book',this)" data-ar="الحجوزات" data-en="Booking">الحجوزات</span>
+      <span onclick="show('offersPage',this)" data-ar="العروض" data-en="Offers">العروض</span>
+      <span onclick="show('contact',this)" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</span>
+      <span onclick="show('adminBookings',this)" id="navBookings" style="display:none" data-ar="📞 حجوزات الادمن"
+        data-en="📞 Admin Bookings">📞 حجوزات الادمن</span>
+    </div>
+  </div>
+
+  <div id="home" class="section active">
+    <div class="hero">
+      <div class="hero-left">
+        <h1 data-ar="رعايتك الصحية في مكان واحد في دمنهور" data-en="Your healthcare in one place in Damanhour">رعايتك
+          الصحية في مكان واحد في دمنهور</h1>
+        <p data-ar="عيادات متخصصة ومعمل تحاليل متكامل لخدمتك في دمنهور بأعلى معايير الجودة"
+          data-en="Specialized clinics and integrated lab to serve you in Damanhour with highest quality">عيادات متخصصة
+          ومعمل تحاليل متكامل لخدمتك في دمنهور بأعلى معايير الجودة</p>
+        <a class="btn btn-green" href="https://api.whatsapp.com/send?phone=201555181614" target="_blank"
+          data-ar="احجز موعدك على واتساب" data-en="Book on WhatsApp">احجز موعدك على واتساب</a>
+        <button class="btn btn-outline" onclick="show('contact',null)" data-ar="اتصل بنا" data-en="Contact Us">اتصل
+          بنا</button>
+        <div class="search"><input id="search" placeholder="ابحث عن دكتور أو تخصص..." oninput="doSearch()"><button
+            class="btn" onclick="doSearch()" data-ar="بحث" data-en="Search">بحث</button></div>
+        <div id="result"></div>
+        <div class="tags"><span onclick="filterByCat('جراحة')">🩺 <span data-ar="جراحة"
+              data-en="Surgery">جراحة</span></span><span onclick="filterByCat('أطفال')">👶 <span data-ar="أطفال"
+              data-en="Pediatrics">أطفال</span></span><span onclick="filterByCat('باطنة')">🫀 <span data-ar="باطنة"
+              data-en="Internal Medicine">باطنة</span></span><span onclick="filterByCat('جلدية')">✨ <span
+              data-ar="جلدية" data-en="Dermatology">جلدية</span></span><span onclick="filterByCat('نساء وتوليد')">🤰
+            <span data-ar="نساء" data-en="Women">نساء</span></span><span onclick="filterByCat('عظام')">🦴 <span
+              data-ar="عظام" data-en="Orthopedics">عظام</span></span><span onclick="filterByCat('قلب')">❤️ <span
+              data-ar="قلب" data-en="Cardiology">قلب</span></span><span onclick="filterByCat('نفسية')">🧠 <span
+              data-ar="نفسية" data-en="Psychiatry">نفسية</span></span></div>
+      </div>
+      <div class="hero-right"><img src="/22.jpg" onerror="this.src='clinic/entrance.jpg'"></div>
+    </div>
+    <div class="spec-wrap">
+      <h2 data-ar="تخصصاتنا - دوس على أي تخصص تشوف دكاترته لوحدهم في صفحة لوحده"
+        data-en="Our Specialties - Click any specialty to see its doctors alone">تخصصاتنا - دوس على أي تخصص تشوف دكاترته
+        لوحدهم في صفحة لوحده</h2>
+      <div class="specs" id="specCards"></div>
+    </div>
+    <section class="offers-section">
+      <div style="text-align:center;margin-bottom:16px">
+        <h2 data-ar="عروض تالا الخاصة" data-en="Tala Special Offers">عروض تالا الخاصة</h2>
+        <p data-ar="عروض طبية لفترة محدودة" data-en="Limited medical offers">عروض طبية لفترة محدودة</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button onclick="prevOffer()"
+          style="padding:10px 14px;border:none;border-radius:50%;background:#008D8B;color:#fff;cursor:pointer;font-size:18px;min-width:42px">‹</button>
+        <div style="flex:1">
+          <div id="offersTrack">
+            <article class="offer-item"><img src="2.jpg"
+                style="width:100%;height:180px;object-fit:cover;border-radius:12px">
+              <div style="padding:10px">
+                <h3 data-ar="كشف الجراحة + سونار مجاناً" data-en="Surgery Check + Free Ultrasound">كشف الجراحة + سونار
+                  مجاناً</h3>
+                <p class="offer-desc" data-ar="كشف كامل مع د. طارق شكري + سونار مجاناً"
+                  data-en="Full check with Dr. Tarek Shokry + Free Ultrasound">كشف كامل مع د. طارق شكري + سونار مجاناً
+                </p>
+                <p><del>450 جنيه</del> <span style="color:#008D8B;font-weight:bold;font-size:18px">300 جنيه</span></p><a
+                  href="https://api.whatsapp.com/send?phone=201555181614&text=عايز عرض الجراحة" target="_blank"
+                  style="display:inline-block;padding:10px 18px;background:#25D366;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold"
+                  data-ar="احجز العرض" data-en="Book Offer">احجز العرض</a>
+              </div>
+            </article>
+            
+            
+            
+            <article class="offer-item" style="display:none"><img src="/20.jpg"
+                style="width:100%;height:180px;object-fit:cover;border-radius:12px">
+              <div style="padding:10px">
+                <h3 data-ar="تحليل شامل + فيتامين د مجاناً" data-en="Full Lab + Free Vitamin D">تحليل شامل + فيتامين د
+                  مجاناً</h3>
+                <p class="offer-desc" data-ar="تحليل دم كامل + سكر + وظائف كبد + فيتامين د"
+                  data-en="Full blood test + Sugar + Liver + Vitamin D">تحليل دم كامل + سكر + وظائف كبد + فيتامين د</p>
+                <p><del>600 جنيه</del> <span style="color:#008D8B;font-weight:bold;font-size:18px">350 جنيه</span></p><a
+                  href="https://api.whatsapp.com/send?phone=201555181614&text=عايز عرض المعمل" target="_blank"
+                  style="display:inline-block;padding:10px 18px;background:#25D366;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold"
+                  data-ar="احجز العرض" data-en="Book Offer">احجز العرض</a>
+              </div>
+            </article>
+            <article class="offer-item" style="display:none"><img src="/12.jpg"
+                style="width:100%;height:180px;object-fit:cover;border-radius:12px">
+              <div style="padding:10px">
+                <h3 data-ar="كشف أطفال + باطنة بنص التمن" data-en="Pediatrics + Internal at Half Price">كشف أطفال +
+                  باطنة بنص التمن</h3>
+                <p class="offer-desc" data-ar="كشف أطفال + كشف باطنة في نفس اليوم بخصم 50%"
+                  data-en="Pediatrics + Internal same day 50% off">كشف أطفال + كشف باطنة في نفس اليوم بخصم 50%</p>
+                <p><del>550 جنيه</del> <span style="color:#008D8B;font-weight:bold;font-size:18px">275 جنيه</span></p><a
+                  href="https://api.whatsapp.com/send?phone=201555181614&text=عايز عرض العيلة" target="_blank"
+                  style="display:inline-block;padding:10px 18px;background:#25D366;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold"
+                  data-ar="احجز العرض" data-en="Book Offer">احجز العرض</a>
+              </div>
+            </article>
+          </div>
+        </div>
+        <button onclick="nextOffer()"
+          style="padding:10px 14px;border:none;border-radius:50%;background:#008D8B;color:#fff;cursor:pointer;font-size:18px;min-width:42px">›</button>
+      </div>
+      <div id="offerDots" style="display:flex;gap:8px;justify-content:center;margin-top:12px"></div>
+    </section>
+    <section style="padding:20px 16px;background:var(--card)">
+      <h2 style="text-align:center" data-ar="📸 جولة جوة عيادات تالا" data-en="📸 Tour Inside Tala Clinics">📸 جولة جوة
+        عيادات تالا</h2>
+      <p style="text-align:center;color:#888;margin-bottom:14px" data-ar="دمنهور - أبراج ساج بلازا - الدور الأول"
+        data-en="Damanhour - Sag Plaza Towers - 1st Floor">دمنهور - أبراج ساج بلازا - الدور الأول</p>
+      <img src="clinic/entrance.jpg" onerror="this.style.display='none'"
+        style="width:100%;height:220px;object-fit:cover;border-radius:14px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        <img src="clinic/reception.jpg" onerror="this.style.display='none'"
+          style="width:100%;height:150px;object-fit:cover;border-radius:12px">
+        <img src="clinic/waiting.jpg" onerror="this.style.display='none'"
+          style="width:100%;height:150px;object-fit:cover;border-radius:12px">
+        <img src="clinic/clinic1.jpg" onerror="this.style.display='none'"
+          style="width:100%;height:150px;object-fit:cover;border-radius:12px">
+        <img src="clinic/clinic3.jpg" onerror="this.style.display='none'"
+          style="width:100%;height:150px;object-fit:cover;border-radius:12px">
+        <img src="clinic/corridor.jpg" onerror="this.style.display='none'"
+          style="width:100%;height:150px;object-fit:cover;border-radius:12px">
+        <img src="clinic/terrace.jpg" onerror="this.style.display='none'"
+          style="width:100%;height:150px;object-fit:cover;border-radius:12px">
+      </div>
+      <img src="clinic/outside-day.jpg" onerror="this.style.display='none'"
+        style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-top:10px">
+    </section>
+    <div class="bottom">
+      <div class="map-box">
+        <h2 data-ar="📍 موقعنا" data-en="📍 Our Location">📍 موقعنا</h2><img src="clinic/outside-night.jpg"
+          onerror="this.style.display='none'"
+          style="width:100%;height:180px;object-fit:cover;border-radius:10px"><iframe
+          src="https://www.google.com/maps?q=شارع عبد السلام الشاذلي دمنهور&output=embed"></iframe>
+        <p data-ar="دمنهور - شارع عبد السلام الشاذلي - أبراج ساج بلازا - الدور الأول - فوق بنك ADCB"
+          data-en="Damanhour - Abdel Salam El Shazly St - Sag Plaza Towers - 1st Floor - Above ADCB">دمنهور - شارع عبد
+          السلام الشاذلي - أبراج ساج بلازا - الدور الأول - فوق بنك ADCB</p><a class="btn"
+          href="https://www.google.com/maps/search/?api=1&query=شارع+عبد+السلام+الشاذلي+دمنهور" target="_blank"
+          data-ar="افتح في جوجل ماب 🗺️" data-en="Open in Google Maps 🗺️">افتح في جوجل ماب 🗺️</a>
+      </div>
+      <div class="doc-box" onclick="openDoctor(0)">
+        <h2 data-ar="⭐ الطبيب المميز" data-en="⭐ Featured Doctor">⭐ الطبيب المميز</h2><img src="/doctor-tarek.png"
+          onerror="this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300'"><br><b>د. طارق شكري
+          أبو علو</b>
+        <p data-ar="استشاري أول الجراحة العامة وجراحات المناظير - خبرة أكثر من 25 سنة"
+          data-en="Senior Consultant General & Laparoscopic Surgery - 25+ years">استشاري أول الجراحة العامة وجراحات
+          المناظير - خبرة أكثر من 25 سنة</p><button class="btn" data-ar="عرض الملف الكامل"
+          data-en="View Full Profile">عرض الملف الكامل</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="doctors" class="section">
+    <div class="doc-hero">
+      <h1 data-ar="عيادات تالا التخصصية - دمنهور" data-en="Tala Clinics - Damanhour">عيادات تالا التخصصية - دمنهور</h1>
+      <p data-ar="كل تخصص لوحده - دوس على التخصص تشوف دكاترته بس في صفحة لوحده"
+        data-en="Each specialty alone - Click a specialty to see only its doctors">كل تخصص لوحده - دوس على التخصص تشوف
+        دكاترته بس في صفحة لوحده</p>
+    </div>
+    <div style="padding:16px;display:flex;gap:8px;flex-wrap:wrap" id="catButtons"></div>
+    <div style="padding:0 16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-orange"
+        onclick="restoreDoctors()" data-ar="🔄 رجع الدكاترة الأصليين" data-en="🔄 Restore Original Doctors">🔄 رجع
+        الدكاترة الأصليين</button><button class="btn btn-outline" onclick="clearStorageAndReload()"
+        data-ar="🧹 نضّف المساحة لو اتملت" data-en="🧹 Clear Storage">🧹 نضّف المساحة لو اتملت</button></div>
+    <div id="catPageTitle"></div>
+    <div style="padding:0 16px;display:flex;justify-content:space-between">
+      <h2 id="catPageSub" data-ar="الأطباء المتاحون" data-en="Available Doctors">الأطباء المتاحون</h2><span
+        id="docCount"></span>
+    </div>
+    <div id="doctorsByCat"></div>
+  </div>
+
+  <div id="doctorProfile" class="section">
+    <div class="profile">
+      <img id="pImg" src=""
+        style="width:180px;height:180px;object-fit:cover;border-radius:50%;border:4px solid #0d9488">
+      <h2 id="pName"></h2>
+      <p id="pSpec" style="color:#0d9488;font-weight:bold"></p>
+      <p id="pStars"></p>
+      <div class="row"><b data-ar="الاسم:" data-en="Name:">الاسم:</b> <span id="pName2"></span></div>
+      <div class="row"><b data-ar="التخصص:" data-en="Specialty:">التخصص:</b> <span id="pSpec2"></span></div>
+      <div class="row"><b data-ar="الخبرة:" data-en="Experience:">الخبرة:</b> <span id="pExp"></span></div>
+      <div class="row"><b data-ar="الشهادة:" data-en="Degree:">الشهادة:</b> <span id="pDegree"></span></div>
+      <div class="row"><b data-ar="سعر الكشف:" data-en="Consultation:">سعر الكشف:</b> <span id="pPrice"></span></div>
+      <div class="row"><b data-ar="سعر المتابعة:" data-en="Follow-up:">سعر المتابعة:</b> <span id="pFollowPrice"></span>
+      </div>
+      <div class="row"><b data-ar="مواعيد العمل:" data-en="Working Hours:">مواعيد العمل:</b> <span id="pTime"></span>
+      </div>
+      <div class="row"><b data-ar="نبذة:" data-en="About:">نبذة:</b> <span id="pAbout"></span></div>
+      <div style="text-align:right;margin-top:16px">
+        <h3 style="color:#0d9488" data-ar="🎓 صور الشهادات" data-en="🎓 Certificates">🎓 صور الشهادات</h3>
+        <div id="pCertImgs" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+      </div>
+      <br><a class="btn btn-green" id="doctorWaLink" href="#" target="_blank" data-ar="احجز مع الدكتور ده على واتساب"
+        data-en="Book with this doctor on WhatsApp">احجز مع الدكتور ده على واتساب</a><br><br>
+      <button class="btn btn-outline" onclick="show('doctors',null)" data-ar="رجوع لكل الأطباء"
+        data-en="Back to All Doctors">رجوع لكل الأطباء</button>
+      <button class="btn btn-orange" id="editDocBtn" onclick="editDoctor()" style="display:none"
+        data-ar="✏️ تعديل الدكتور ده" data-en="✏️ Edit this Doctor">✏️ تعديل الدكتور ده</button>
+      <button class="btn btn-red" id="deleteDocBtn" onclick="deleteDoctor()" style="display:none"
+        data-ar="🗑️ حذف الدكتور ده" data-en="🗑️ Delete this Doctor">🗑️ حذف الدكتور ده</button>
+    </div>
+  </div>
+
+  <div id="followups" class="section">
+    <div class="doc-hero">
+      <h1 data-ar="📋 متابعات العيانين - على الواتساب" data-en="📋 Patients Follow-ups - On WhatsApp">📋 متابعات
+        العيانين - على الواتساب</h1>
+      <p data-ar="الادمن بيضيف المتابعة، والمتابعة بتتبعت للعيان على واتساب لوحدها"
+        data-en="Admin adds follow-up, it is sent to patient on WhatsApp">الادمن بيضيف المتابعة، والمتابعة بتتبعت للعيان
+        على واتساب لوحدها</p>
+    </div>
+    <div class="card" style="margin:16px;background:var(--card);padding:14px;border-radius:14px">
+      <h3 data-ar="🔍 انت عيان؟ استعلم عن متابعتك" data-en="🔍 Are you a patient? Check your follow-up">🔍 انت عيان؟
+        استعلم عن متابعتك</h3>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><input id="patientPhoneSearch"
+          placeholder="رقم التليفون" style="max-width:300px"><button class="btn" onclick="searchPatientFollowup()"
+          data-ar="عرض متابعتي" data-en="Show My Follow-up">عرض متابعتي</button></div>
+      <div id="patientFollowResult"></div>
+    </div>
+    <div id="followStats" style="display:flex;gap:10px;flex-wrap:wrap;padding:0 16px"></div>
+    <div style="padding:0 16px;display:flex;gap:8px;flex-wrap:wrap"><input id="followSearch"
+        placeholder="ابحث باسم العيان أو التليفون..." oninput="renderFollowups()" style="flex:1;min-width:200px"><select
+        id="followFilterDoctor" onchange="renderFollowups()" style="flex:1">
+        <option value="" data-ar="كل الدكاترة" data-en="All Doctors">كل الدكاترة</option>
+      </select><select id="followFilterStatus" onchange="renderFollowups()" style="flex:1">
+        <option value="" data-ar="كل الحالات" data-en="All Status">كل الحالات</option>
+        <option>متابعة</option>
+        <option>تحسن</option>
+        <option>شفاء</option>
+        <option>محتاج عملية</option>
+        <option>تأجيل</option>
+      </select></div>
+    <div style="padding:10px 16px"><button class="btn btn-green" onclick="sendAllTodayFollowupsWhatsApp()"
+        style="width:100%" data-ar="💬 ابعت متابعات النهاردة كلها على واتساب مرة واحدة"
+        data-en="💬 Send All Today's Follow-ups on WhatsApp">💬 ابعت متابعات النهاردة كلها على واتساب مرة واحدة</button>
+      <p style="font-size:12px;color:#888;text-align:center;margin-top:6px"
+        data-ar="هيفتح واتساب لكل عيان ميعاده النهاردة، دوس ارسال لكل واحد"
+        data-en="It will open WhatsApp for each patient today">هيفتح واتساب لكل عيان ميعاده النهاردة، دوس ارسال لكل واحد
+      </p>
+    </div>
+    <div id="followFormBox" class="card"
+      style="margin:16px;display:none;background:var(--card);padding:14px;border-radius:14px">
+      <h3 id="followFormTitle" data-ar="➕ إضافة متابعة جديدة - للادمن فقط - هتتبعت واتساب للعيان"
+        data-en="➕ Add New Follow-up - Admin Only - Will be sent on WhatsApp">➕ إضافة متابعة جديدة - للادمن فقط - هتتبعت
+        واتساب للعيان</h3>
+      <input id="fName" placeholder="اسم العيان *"><br><input id="fPhone"
+        placeholder="رقم تليفون العيان * - هيتبعتله واتساب عليه"><br><select id="fDoctor"></select><br>
+      <label style="font-size:13px;color:#888" data-ar="آخر زيارة" data-en="Last Visit">آخر زيارة</label><input
+        id="fLastVisit" type="date" onchange="autoNextVisit()"><br>
+      <label style="font-size:13px;color:#888" data-ar="المتابعة الجاية - بتتحسب لوحدها +7 أيام"
+        data-en="Next Visit - Auto +7 days">المتابعة الجاية - بتتحسب لوحدها +7 أيام</label><input id="fNextVisit"
+        type="date"><br>
+      <select id="fStatus">
+        <option>متابعة</option>
+        <option>تحسن</option>
+        <option>شفاء</option>
+        <option>محتاج عملية</option>
+        <option>تأجيل</option>
+      </select><br>
+      <textarea id="fNotes" placeholder="ملاحظات الدكتور - العلاج - التحاليل المطلوبة... - هتتبعت للعيان على واتساب"
+        rows="3"></textarea><br>
+      <label style="font-size:13px"><input type="checkbox" id="sendWaOnSave" checked style="width:auto"> <span
+          data-ar="✅ ابعت المتابعة دي للعيان على واتساب أول ما احفظها"
+          data-en="✅ Send this follow-up to patient on WhatsApp when I save">✅ ابعت المتابعة دي للعيان على واتساب أول ما
+          احفظها</span></label><br><br>
+      <button class="btn btn-green" id="saveFollowBtn" onclick="addFollowup()" data-ar="✅ حفظ المتابعة + ابعتها واتساب"
+        data-en="✅ Save + Send on WhatsApp">✅ حفظ المتابعة + ابعتها واتساب</button>
+      <button class="btn btn-orange" id="updateFollowBtn" onclick="updateFollowup()" style="display:none"
+        data-ar="💾 حفظ التعديل + ابعته واتساب" data-en="💾 Save Edit + Send on WhatsApp">💾 حفظ التعديل + ابعته
+        واتساب</button>
+      <button class="btn btn-outline" onclick="cancelFollowEdit()" data-ar="إلغاء" data-en="Cancel">إلغاء</button>
+      <p id="followMsg" style="margin-top:8px;font-weight:bold"></p>
+    </div>
+    <div id="followLoginHint" style="text-align:center;padding:10px;color:#888;font-size:13px"
+      data-ar="عشان تضيف متابعة لازم تكون داخل كادمن - دوس Admin تحت"
+      data-en="To add a follow-up you must be admin - Click Admin below">عشان تضيف متابعة لازم تكون داخل كادمن - دوس
+      Admin تحت</div>
+    <div id="followList"></div>
+  </div>
+
+  <div id="addDoctor" class="section">
+    <div class="add-box">
+      <div id="adminLogin">
+        <h2 data-ar="🔐 دخول الادمن" data-en="🔐 Admin Login">🔐 دخول الادمن</h2>
+        <p data-ar="دخول مرة واحدة بالباسورد وبعد كده بالبصمة"
+          data-en="Login once with password, then with fingerprint">دخول مرة واحدة بالباسورد وبعد كده بالبصمة</p><br>
+        <input id="adminPass" type="password" placeholder="الباسورد - أول مرة بس"><br>
+        <button class="btn" onclick="checkAdminPass()" data-ar="دخول بالباسورد" data-en="Login with Password">دخول
+          بالباسورد</button><br><br>
+        <p>--- أو ---</p><br>
+        <button class="btn btn-green" onclick="loginWithFingerprint()" data-ar="👆 دخول بالبصمة"
+          data-en="👆 Login with Fingerprint">👆 دخول بالبصمة</button><br>
+        <button class="btn btn-outline" onclick="resetFingerprint()" style="margin-top:8px;font-size:13px"
+          data-ar="مسح البصمة المسجلة" data-en="Clear Saved Fingerprint">مسح البصمة المسجلة</button>
+        <p id="passMsg" style="margin-top:10px;color:red;font-weight:bold"></p>
+        <p id="fingerMsg" style="margin-top:6px;color:#888;font-size:13px"></p>
+      </div>
+      <div id="adminForm" style="display:none">
+        <h2 id="adminFormTitle" data-ar="➕ إضافة دكتور جديد" data-en="➕ Add New Doctor">➕ إضافة دكتور جديد</h2><br>
+        <input id="newName" placeholder="اسم الدكتور"><br><input id="newSpec" placeholder="التخصص"><br>
+        <select id="newCat">
+          <option>جراحة</option>
+          <option>باطنة</option>
+          <option>نساء وتوليد</option>
+          <option>أطفال</option>
+          <option>عظام</option>
+          <option>مخ وأعصاب</option>
+          <option>نفسية</option>
+          <option>جلدية</option>
+          <option>قلب</option>
+          <option>تغذية</option>
+          <option>أنف وأذن</option>
+          <option>علاج طبيعي</option>
+          <option>معمل</option>
+          <option>أخرى</option>
+        </select><br>
+        <input id="newPrice" placeholder="سعر الكشف"><br><input id="newFollowPrice" placeholder="سعر المتابعة"><br>
+        <input id="newExp" placeholder="الخبرة"><br><input id="newTime" placeholder="مواعيد العمل"><br><input
+          id="newAbout" placeholder="نبذة عن الدكتور"><br>
+        <div style="background:#fffbeb;border:2px dashed #f59e0b;border-radius:12px;padding:12px;margin:8px 0">
+          <p style="font-size:14px;font-weight:bold;color:#b45309" data-ar="📸 صورة الدكتور - من ملف مش من المتصفح"
+            data-en="📸 Doctor Photo - From File, Not Browser">📸 صورة الدكتور - من ملف مش من المتصفح</p>
+          <p style="font-size:13px;color:#888"
+            data-ar="1- حط صورة الدكتور في فولدر doctors باسم زي tarek.jpg 2- اكتب هنا doctors/tarek.jpg بس"
+            data-en="1- Put photo in doctors folder like tarek.jpg 2- Write here doctors/tarek.jpg only">1- حط صورة
+            الدكتور في فولدر <b>doctors</b> باسم زي <b>tarek.jpg</b><br>2- اكتب هنا <b>doctors/tarek.jpg</b> بس</p>
+          <label class="btn btn-orange" style="cursor:pointer">📸 اختار صورة الدكتور من موبايلك<input type="file"
+              id="newImgFile" accept="image/*" onchange="uploadDoctorImage(this)" style="display:none"></label><br>
+          <p style="font-size:12px;color:#888">الصورة هتتصغّر لوحدها وهتظهر في المعاينة تحت، وبعد كده دوس حفظ</p>
+          <img id="newImgPreview"
+            style="width:120px;height:120px;object-fit:cover;border-radius:50%;display:none;margin:8px auto;border:3px solid #0d9488">
+          <input id="newImg" placeholder="هتتملي لوحدها لما تختار صورة" readonly style="background:#f0fdf4">
+          <br><br>
+          <p style="font-size:13px;font-weight:bold">🎓 صور الشهادات - اختارها من موبايلك برضوا:</p>
+          <label class="btn btn-outline" style="cursor:pointer;font-size:13px">📸 شهادة 1<input type="file"
+              accept="image/*" onchange="uploadCertImage(this,1)" style="display:none"></label>
+          <label class="btn btn-outline" style="cursor:pointer;font-size:13px">📸 شهادة 2<input type="file"
+              accept="image/*" onchange="uploadCertImage(this,2)" style="display:none"></label>
+          <label class="btn btn-outline" style="cursor:pointer;font-size:13px">📸 شهادة 3<input type="file"
+              accept="image/*" onchange="uploadCertImage(this,3)" style="display:none"></label><br>
+          <img id="newImgPreview"
+            style="width:100px;height:100px;object-fit:cover;border-radius:50%;display:none;margin:8px auto">
+          <input id="newImg" placeholder="مثال: doctors/tarek.jpg"><br>
+        </div>
+        <input id="newCertImg1" placeholder="اسم شهادة 1 - مثال doctors/cert1.jpg"><br><input id="newCertImg2"
+          placeholder="اسم شهادة 2"><br><input id="newCertImg3" placeholder="اسم شهادة 3"><br>
+        <div style="margin-top:14px;border-top:1px dashed #ccc;padding-top:12px">
+          <h3 style="color:#0d9488" data-ar="👀 معاينة" data-en="👀 Preview">👀 معاينة</h3>
+          <div id="certPreview" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+          <p id="certPreviewEmpty" style="color:#888;font-size:13px" data-ar="لسه مفيش صور" data-en="No photos yet">لسه
+            مفيش صور</p>
+        </div><br>
+        <button class="btn btn-green" id="saveDocBtn" onclick="addDoctor()" data-ar="✅ إضافة الدكتور"
+          data-en="✅ Add Doctor">✅ إضافة الدكتور</button>
+        <button class="btn btn-orange" id="updateDocBtn" onclick="updateDoctor()" style="display:none"
+          data-ar="💾 حفظ التعديل" data-en="💾 Save Edit">💾 حفظ التعديل</button>
+        <button class="btn btn-outline" onclick="cancelEdit()" data-ar="إلغاء" data-en="Cancel">إلغاء</button>
+        <p id="addMsg" style="margin-top:10px;color:green;font-weight:bold"></p><br><br>
+        <div style="text-align:right;border-top:1px solid #ddd;padding-top:12px">
+          <h3 data-ar="📋 كل الدكاترة" data-en="📋 All Doctors">📋 كل الدكاترة</h3>
+          <div id="adminDocList"></div>
+        </div><br>
+        <button class="btn btn-orange" onclick="restoreDoctors()" data-ar="🔄 رجع الدكاترة الأصليين لو اتمسحوا"
+          data-en="🔄 Restore Original Doctors">🔄 رجع الدكاترة الأصليين لو اتمسحوا</button><br><br>
+        <button class="btn btn-outline" onclick="clearStorageAndReload()" data-ar="🧹 نضّف المساحة"
+          data-en="🧹 Clear Storage">🧹 نضّف المساحة</button><br><br>
+        <button class="btn btn-outline" onclick="logoutAdmin()" data-ar="تسجيل خروج الادمن" data-en="Admin Logout">تسجيل
+          خروج الادمن</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="offersPage" class="section">
+    <div style="padding:20px;text-align:center">
+      <h2 data-ar="العروض" data-en="Offers">العروض</h2>
+      <p data-ar="ارجع للرئيسية عشان تشوف العروض" data-en="Go to Home to see offers">ارجع للرئيسية عشان تشوف العروض</p>
+      <button class="btn" onclick="show('home',null)" data-ar="الرئيسية" data-en="Home">الرئيسية</button>
+    </div>
+  </div>
+  <div id="lab" class="section">
+    <div style="padding:20px;text-align:center"><img src="doctors/lamyaa.jpg" onerror="this.style.display='none'"
+        style="width:100%;max-width:500px;border-radius:14px">
+      <h2 style="margin-top:12px" data-ar="معمل عيادات تالا التخصصية" data-en="Tala Clinics Lab">معمل عيادات تالا
+        التخصصية</h2>
+      <p data-ar="د. لمياء أحمد المسيري - استشاري الباثولوجيا الإكلينيكية - تحاليل دم وفحوصات شاملة - نتائج خلال 24 ساعة"
+        data-en="Dr. Lamyaa Ahmed El-Masery - Clinical Pathology Consultant - Full blood tests - Results in 24h">د.
+        لمياء أحمد المسيري - استشاري الباثولوجيا الإكلينيكية<br>تحاليل دم وفحوصات شاملة - نتائج خلال 24 ساعة</p>
+      <br><button class="btn" onclick="show('book',null)" data-ar="احجز تحليل" data-en="Book a Test">احجز تحليل</button>
+    </div>
+  </div>
+
+  <div id="book" class="section">
+    <div style="padding:20px;text-align:center;max-width:550px;margin:0 auto">
+      <h2 data-ar="📋 احجز موعدك" data-en="📋 Book Your Appointment">📋 احجز موعدك</h2>
+      <p style="color:#888;font-size:13px" data-ar="ابعت تحاليلك الأول، والادمن هيتصل بيك يأكد الحجز"
+        data-en="Send your tests first, admin will call you to confirm">ابعت تحاليلك الأول، والادمن هيتصل بيك يأكد الحجز
+      </p>
+      <input id="bookFirstName" placeholder="الاسم الأول *"><br><input id="bookLastName" placeholder="الاسم الأخير"><br>
+      <input id="bookPhone" placeholder="رقم التليفون * - الادمن هيتصل بيك عليه"><br><input id="bookEmail"
+        placeholder="الايميل"><br>
+      <select id="bookDoc"></select><br><input id="bookDate" type="date"><br>
+      <select id="bookTime">
+        <option>11 صباحا</option>
+        <option>12 صباحا</option>
+        <option>1 ظهرا</option>
+        <option>2 ظهرا</option>
+        <option>3 عصراً</option>
+        <option>4 عصراً</option>
+        <option>5مساء</option>
+        <option>6 مساء</option>
+        <option>7 مساء</option>
+        <option>8 مساء</option>
+        <option>9 مساء</option>
+        <option>10 مساء</option>
+        <option>11 مساء</option>
+      </select><br>
+      <textarea id="bookNotes" placeholder="بتشتكي من ايه؟ اكتب الأعراض هنا..." rows="3"></textarea><br>
+      <div style="background:#fffbeb;border:2px dashed #f59e0b;border-radius:14px;padding:14px;margin:10px 0">
+        <h3 style="color:#b45309" data-ar="🧪 ابعت صور التحاليل بتاعتك الأول" data-en="🧪 Send Your Tests First">🧪 ابعت
+          صور التحاليل بتاعتك الأول</h3>
+        <p style="font-size:13px;color:#888" data-ar="صور التحاليل أو الأشعة بالموبايل وارفعها هنا قبل الحجز"
+          data-en="Take photos of tests / X-rays and upload here">صور التحاليل أو الأشعة بالموبايل وارفعها هنا قبل الحجز
+        </p>
+        <label class="btn btn-orange" style="cursor:pointer;margin-top:8px"><span
+            data-ar="📸 صور التحاليل / اختار من الجاليري" data-en="📸 Tests Photos / Choose from Gallery">📸 صور
+            التحاليل / اختار من الجاليري</span><input type="file" id="bookAnalysisFiles" accept="image/*" multiple
+            onchange="uploadAnalysisImages(this)" style="display:none"></label>
+        <div id="analysisPreview" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px"></div>
+        <p id="analysisCount" style="font-size:13px;color:#0d9488;font-weight:bold"></p>
+      </div>
+      <button class="btn btn-green" onclick="submitBooking()" style="width:90%;padding:14px;font-size:17px"
+        data-ar="✅ ابعت الحجز + التحاليل والادمن هيتصل بيك" data-en="✅ Send Booking + Tests - Admin Will Call You">✅
+        ابعت الحجز + التحاليل والادمن هيتصل بيك</button>
+      <p id="bookMsg" style="margin-top:10px;font-weight:bold"></p>
+    </div>
+  </div>
+
+  <div id="adminBookings" class="section">
+    <div class="doc-hero">
+      <h1 data-ar="📞 حجوزات مستنية اتصال الادمن" data-en="📞 Bookings Waiting for Admin Call">📞 حجوزات مستنية اتصال
+        الادمن</h1>
+      <p data-ar="انت الادمن - دوس اتصال واتصل بالعيان وأكد حجزه" data-en="You are admin - Call patient and confirm">انت
+        الادمن - دوس اتصال واتصل بالعيان وأكد حجزه</p>
+    </div>
+    <div id="bookingStats" style="display:flex;gap:10px;flex-wrap:wrap;padding:16px"></div>
+    <div style="padding:0 16px"><select id="bookingFilter" onchange="renderBookings()" style="width:100%">
+        <option value="" data-ar="كل الحجوزات" data-en="All Bookings">كل الحجوزات</option>
+        <option>جديد</option>
+        <option>تم الاتصال</option>
+        <option>تم التأكيد</option>
+        <option>تم</option>
+      </select></div>
+    <div id="bookingList"></div>
+  </div>
+
+  <div id="contact" class="section">
+    <div style="padding:20px;text-align:center">
+      <h2 data-ar="اتصل بنا" data-en="Contact Us">اتصل بنا</h2>
+      <p data-ar="WhatsApp: 01555181614 - العنوان: شارع عبد السلام الشاذلي - دمنهور - أبراج ساج بلازا - الدور الأول"
+        data-en="WhatsApp: 01555181614 - Address: Abdel Salam El Shazly St - Damanhour - Sag Plaza Towers - 1st Floor">
+        WhatsApp: 01555181614<br>العنوان: شارع عبد السلام الشاذلي - دمنهور - أبراج ساج بلازا - الدور الأول</p><br><a
+        class="btn btn-green" href="https://api.whatsapp.com/send?phone=201555181614" target="_blank"
+        data-ar="كلمنا على واتساب" data-en="Chat on WhatsApp">كلمنا على واتساب</a>
+    </div>
+  </div>
+  <footer id="footer">
+    <p>Copyright &copy; 2026 Tala Clinics. All rights reserved | Designed by <a href="https://github.com/"
+        target="_blank">Mohamed Alsaeed</a></p>
+  </footer>
+  <div style="text-align:center;padding:10px;font-size:11px;color:#999;cursor:pointer" onclick="show('addDoctor',null)">
+    Admin</div>
+  <script src="game.js"></script>
+</body>
+
+</html>
